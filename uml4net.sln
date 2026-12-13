@@ -16,6 +16,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Soluttion Items", "Soluttio
 		NOTICE = NOTICE
 		Nuget.Config = Nuget.Config
 		README.md = README.md
+		Directory.Packages.props = Directory.Packages.props
 	EndProjectSection
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "uml4net.xmi", "uml4net.xmi\uml4net.xmi.csproj", "{6C34F77D-734A-4983-B11C-7C166EE5E684}"
