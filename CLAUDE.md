@@ -29,6 +29,8 @@ dotnet test uml4net.sln --no-restore --no-build --verbosity normal /p:CollectCov
 
 **Test framework**: NUnit 5.x (central package management in `Directory.Packages.props`). Target: .NET 10.0 for test and tool projects; libraries target .NET Standard 2.0. CI uses the .NET 10 SDK.
 
+**NuGetAudit**: `Directory.Build.props` makes `dotnet restore` fail on high and critical vulnerabilities (NU1903/NU1904) in any package, transitive included, locally too. Fix one by overriding the transitive package: its version in `Directory.Packages.props`, a `PackageReference` in the project that brings it in. See `SECURITY.md`.
+
 ## Architecture
 
 ### Project Structure

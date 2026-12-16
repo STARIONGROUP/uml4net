@@ -122,7 +122,9 @@ As part of our commitment to security and transparency, this project includes a 
 - **Security Assurance**: By providing an SBOM, we enable users to more easily track vulnerabilities associated with the included components.
 - **Compliance**: SBOMs help ensure compliance with licensing requirements and make it easier to audit the project's dependencies.
 
-You can find the SBOM in the NuGet package itself, which is automatically generated and embedded during the build process.
+You can find the SBOM in the NuGet package itself (`_manifest/spdx_2.2/manifest.spdx.json`, SPDX), which is automatically generated and embedded during the build process.
+
+Starting with the release after 9.4.0, each [GitHub release](https://github.com/STARIONGROUP/uml4net/releases) also has a CycloneDX SBOM of all packages (`uml4net.<version>.cdx.json`), the packages themselves, and a signed attestation binding every `.nupkg` to that SBOM (see below).
 
 # Build Provenance (Artifact Attestation)
 
@@ -136,7 +138,15 @@ gh attestation verify uml4net.Tools.exe --repo STARIONGROUP/uml4net
 
 The command fails if the file doesn't match an attestation created by this repository. The SHA256 of the executable is also listed in the release notes.
 
-The NuGet packages are not attested: nuget.org adds its own repository signature to every package it receives, which changes the file. Their integrity is covered by that NuGet signature, and they are built deterministically with [Source Link](https://github.com/dotnet/sourcelink), so the sources in the debug symbols map to the exact commit on GitHub.
+The NuGet packages attached to a GitHub release (from the release after 9.4.0) have a signed SBOM attestation, binding each package to the CycloneDX SBOM of the release:
+
+```
+gh attestation verify uml4net.x.y.z.nupkg --repo STARIONGROUP/uml4net --predicate-type https://cyclonedx.org/bom
+```
+
+nuget.org adds its own repository signature to every package it receives, which changes the file, so verify the `.nupkg` attached to the GitHub release; the integrity of a package downloaded from nuget.org is covered by that NuGet signature. The packages are built deterministically with [Source Link](https://github.com/dotnet/sourcelink), so the sources in the debug symbols map to the exact commit on GitHub.
+
+See [SECURITY.md](SECURITY.md) for how to report a vulnerability.
 
 # License
 
