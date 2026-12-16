@@ -141,7 +141,7 @@ The command fails if the file doesn't match an attestation created by this repos
 The NuGet packages attached to a GitHub release (from the release after 9.4.0) have a signed SBOM attestation, binding each package to the CycloneDX SBOM of the release:
 
 ```
-gh attestation verify uml4net.x.y.z.nupkg --repo STARIONGROUP/uml4net --predicate-type https://cyclonedx.org/bom
+gh attestation verify uml4net.xmi.x.y.z.nupkg --repo STARIONGROUP/uml4net --predicate-type https://cyclonedx.org/bom
 ```
 
 nuget.org adds its own repository signature to every package it receives, which changes the file, so verify the `.nupkg` attached to the GitHub release; the integrity of a package downloaded from nuget.org is covered by that NuGet signature. The packages are built deterministically with [Source Link](https://github.com/dotnet/sourcelink), so the sources in the debug symbols map to the exact commit on GitHub.
