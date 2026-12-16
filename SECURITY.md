@@ -6,7 +6,7 @@ Security fixes are made on the `development` branch and released as a new versio
 
 | Product | Supported |
 |---------|-----------|
-| The uml4net NuGet packages (`uml4net`, `uml4net.xmi`, `uml4net.Extensions`, `uml4net.HandleBars`, `uml4net.Reporting`, `uml4net.xmi.Extensions.EnterpriseArchitect` and the `uml4net.Tools` dotnet tool, all released with the same version) and `uml4net.Tools.exe` | the newest release |
+| The uml4net NuGet packages (`uml4net`, `uml4net.xmi`, `uml4net.Extensions`, `uml4net.HandleBars`, `uml4net.Reporting`, `uml4net.xmi.Extensions.EnterpriseArchitect` and the `uml4net.Tools` dotnet tool) and `uml4net.Tools.exe` | the newest release. The packages are released together; `uml4net` has its own version (5.x), the others share the version of the release |
 
 ## Reporting a vulnerability
 
@@ -28,7 +28,7 @@ Each release can be checked for known vulnerabilities:
 - From the release after `9.4.0`, the GitHub release of a version has a CycloneDX SBOM of all packages (`uml4net.<version>.cdx.json`), the packages themselves, and a signed attestation binding every package to the SBOM. nuget.org adds its repository signature to a package, which changes the file, so verify the `.nupkg` attached to the GitHub release:
 
   ```
-  gh attestation verify uml4net.x.y.z.nupkg --repo STARIONGROUP/uml4net --predicate-type https://cyclonedx.org/bom
+  gh attestation verify uml4net.xmi.x.y.z.nupkg --repo STARIONGROUP/uml4net --predicate-type https://cyclonedx.org/bom
   ```
 
 - `uml4net.Tools.exe` has a signed build provenance attestation (`gh attestation verify uml4net.Tools.exe --repo STARIONGROUP/uml4net`), and the release has `THIRD-PARTY-NOTICES.txt` for the components it bundles.
