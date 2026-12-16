@@ -124,7 +124,7 @@ As part of our commitment to security and transparency, this project includes a 
 
 You can find the SBOM in the NuGet package itself (`_manifest/spdx_2.2/manifest.spdx.json`, SPDX), which is automatically generated and embedded during the build process.
 
-Starting with the release after 9.3.0, each [GitHub release](https://github.com/STARIONGROUP/uml4net/releases) also has a CycloneDX SBOM of all packages (`uml4net.<version>.cdx.json`), the packages themselves, and a signed attestation binding every `.nupkg` to that SBOM (see below).
+Starting with the release after 9.4.0, each [GitHub release](https://github.com/STARIONGROUP/uml4net/releases) also has a CycloneDX SBOM of all packages (`uml4net.<version>.cdx.json`), the packages themselves, and a signed attestation binding every `.nupkg` to that SBOM (see below).
 
 # Build Provenance (Artifact Attestation)
 
@@ -138,7 +138,7 @@ gh attestation verify uml4net.Tools.exe --repo STARIONGROUP/uml4net
 
 The command fails if the file doesn't match an attestation created by this repository. The SHA256 of the executable is also listed in the release notes.
 
-The NuGet packages attached to a GitHub release (from the release after 9.3.0) have a signed SBOM attestation, binding each package to the CycloneDX SBOM of the release:
+The NuGet packages attached to a GitHub release (from the release after 9.4.0) have a signed SBOM attestation, binding each package to the CycloneDX SBOM of the release:
 
 ```
 gh attestation verify uml4net.x.y.z.nupkg --repo STARIONGROUP/uml4net --predicate-type https://cyclonedx.org/bom
