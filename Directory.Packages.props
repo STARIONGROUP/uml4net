@@ -14,9 +14,8 @@
     <!-- Deliberately kept at a low floor: this is a stable abstraction consumed by uml4net's users.
          NuGet unifies to the highest version in the consumer's graph, so a low floor avoids forcing
          downstream apps to upgrade their Microsoft.Extensions.* stack. Do NOT bump on new releases;
-         raise only if a newer API is actually required. This pin is enforced in CI: the outdated-package
-         check (.github/workflows/nuget-reference-check.yml) lists this package in IGNORE_PACKAGES so it
-         never raises a "package outdated" issue. Keep both in sync. -->
+         raise only if a newer API is actually required. Dependabot ignores this
+         package (.github/dependabot.yml). Keep both in sync. -->
     <PackageVersion Include="Microsoft.Extensions.Logging.Abstractions" Version="6.0.0" />
     <PackageVersion Include="Microsoft.Extensions.Logging.Console" Version="10.0.16" />
     <PackageVersion Include="Microsoft.Extensions.Http" Version="10.0.16" />
@@ -42,7 +41,7 @@
     <!-- Deliberate security override, NOT a normal dependency: forces the transitively-referenced
          System.Private.Uri up to 4.3.2, which patches CVE-2019-0657 (domain spoofing) and CVE-2019-0981
          (denial of service). This is a legacy out-of-band package and 4.3.2 is effectively terminal, so do
-         NOT "update" it when the reference check flags it as outdated. The reference itself lives in
+         NOT "update" it when the NuGet reference check lists it as outdated. The reference itself lives in
          uml4net.HandleBars.csproj. -->
     <PackageVersion Include="System.Private.Uri" Version="4.3.2" />
   </ItemGroup>

@@ -156,5 +156,5 @@ compliance point, no sample document uses them, and the example of the specifica
 ### `Microsoft.Extensions.Logging.Abstractions` is kept at a low floor
 
 `Microsoft.Extensions.Logging.Abstractions` is referenced at 6.0.0 so that uml4net does not force its users to
-upgrade their Microsoft.Extensions stack. NuGet unifies to the highest version in the consumer's graph. The nightly
-NuGet reference check ignores the package, and Dependabot does not manage NuGet (#327, #477).
+upgrade their Microsoft.Extensions stack. NuGet unifies to the highest version in the consumer's graph. Dependabot
+updates the other NuGet packages and ignores this one (`.github/dependabot.yml`, #477, #550).
