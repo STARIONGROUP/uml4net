@@ -44,7 +44,7 @@ gh release verify-asset x.y.z uml4net.Tools.exe --repo STARIONGROUP/uml4net
 
 **In a dependency** (a NuGet package):
 
-1. `dotnet restore` fails on a high or critical vulnerability in any package, transitive included (NuGetAudit, see `Directory.Build.props`); the `nuget-reference-check.yml` workflow also reports vulnerable packages.
+1. `dotnet restore` fails on a high or critical vulnerability in any package, transitive included (NuGetAudit, see `Directory.Build.props`); the `nuget-reference-check.yml` workflow runs weekly and fails on every vulnerable package.
 2. Update the package, or override a vulnerable transitive package: add its version to `Directory.Packages.props` and a `PackageReference` to the project that brings it in.
 3. Release a new version (the Nuget-Release workflow, `nuget-release.yml`). A vulnerability in a package bundled in `uml4net.Tools.exe` also needs that new release.
 

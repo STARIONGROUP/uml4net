@@ -1,14 +1,39 @@
 version: 2
 
 updates:
+  # The central package versions in Directory.Packages.props. Minor and patch updates are grouped into one pull request
+  # a week, and a major update has its own. A version is proposed when it has been out for two weeks. The
+  # nuget-reference-check workflow lists the outdated and deprecated packages and fails on vulnerable ones, and
+  # dotnet restore fails on a high or critical vulnerability (NuGetAudit, see Directory.Build.props).
+  - package-ecosystem: "nuget"
+    directory: "/"
+    target-branch: "development"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 14
+    commit-message:
+      prefix: "[Update]"
+    labels:
+      - "dependencies"
+      - "maintenance"
+    groups:
+      nuget:
+        update-types: ["minor", "patch"]
+    ignore:
+      # The low version is kept on purpose, so that users of the packages are not forced to a newer one (see
+      # Directory.Packages.props). Update it by hand.
+      - dependency-name: "Microsoft.Extensions.Logging.Abstractions"
+      # These versions belong to .NET 11, while the projects use .NET 10. Update them by hand, together with the target
+      # framework and the dotnet-version of the workflows.
+      - dependency-name: "Microsoft.Extensions.*"
+        versions: [">= 11.0.0"]
+      - dependency-name: "Serilog.Extensions.Logging"
+        versions: [">= 11.0.0"]
+
   # Every action in .github/workflows is pinned to a full commit SHA (SonarQube rule S7637).
   # Dependabot understands those pins and bumps both the SHA and the trailing "# vX.Y.Z"
   # comment, which is what keeps the pins from going stale.
-  #
-  # NuGet is deliberately not managed here: the nuget-reference-check workflow already
-  # reports outdated, deprecated and vulnerable packages, and it intentionally ignores
-  # Microsoft.Extensions.Logging.Abstractions (pinned to a low floor - see
-  # Directory.Packages.props). A second, unaware NuGet updater would fight that.
   - package-ecosystem: "github-actions"
     directory: "/"
     target-branch: "development"
