@@ -14,12 +14,9 @@ namespace uml4net.Reporting.Generators
     using System.IO;
 
     using Microsoft.Extensions.Logging;
-    using Microsoft.Extensions.Logging.Abstractions;
 
     using uml4net.Packages;
-    using uml4net.xmi;
-    using uml4net.xmi.Extensions.EnterpriseArchitect.Extender;
-    using uml4net.xmi.Extensions.EnterpriseArchitect.Structure.Readers;
+    using uml4net.Reporting.Loaders;
     using uml4net.xmi.Readers;
 
     /// <summary>
@@ -33,11 +30,6 @@ namespace uml4net.Reporting.Generators
         private readonly ILoggerFactory loggerFactory;
 
         /// <summary>
-        /// The <see cref="ILogger"/> used to log
-        /// </summary>
-        private readonly ILogger<ReportGenerator> logger;
-
-        /// <summary>
         /// Initializes a new instance of the <see cref="ReportGenerator"/> class.
         /// </summary>
         /// <param name="loggerFactory">
@@ -46,8 +38,6 @@ namespace uml4net.Reporting.Generators
         protected ReportGenerator(ILoggerFactory loggerFactory = null)
         {
             this.loggerFactory = loggerFactory;
-
-            this.logger = this.loggerFactory == null ? NullLogger<ReportGenerator>.Instance : this.loggerFactory.CreateLogger<ReportGenerator>();
         }
 
         /// <summary>
@@ -84,32 +74,7 @@ namespace uml4net.Reporting.Generators
         /// </returns>
         protected XmiReaderResult LoadPackages(FileInfo modelPath, DirectoryInfo rootDirectory, bool useStrictReading, Dictionary<string, string> pathMap)
         {
-            if (modelPath == null)
-            {
-                throw new ArgumentNullException(nameof(modelPath));
-            }
-
-            if (rootDirectory == null)
-            {
-                throw new ArgumentNullException(nameof(rootDirectory));
-            }
-
-            this.logger.LogInformation("Loading UML model from {0}", modelPath.FullName);
-
-            var readerBuilder = XmiReaderBuilder.Create()
-                .UsingSettings(x =>
-                {
-                    x.LocalReferenceBasePath = rootDirectory.FullName;
-                    x.UseStrictReading = useStrictReading;
-                    x.PathMaps = pathMap;
-                })
-                .WithLogger(this.loggerFactory);
-
-            readerBuilder.WithExtender<EnterpriseArchitectExtenderReader>();
-            readerBuilder.WithExtensionContentReaderFacade<ExtensionContentReaderFacade>();
-
-            using var reader = readerBuilder.Build();
-            return reader.Read(modelPath.FullName);
+            return new ModelLoader(this.loggerFactory).Load(modelPath, rootDirectory, useStrictReading, pathMap);
         }
     }
 }

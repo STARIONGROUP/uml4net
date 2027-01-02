@@ -79,7 +79,8 @@ namespace uml4net.xmi
         /// </returns>
         public static XmiWriterScope WithLogger(this XmiWriterScope scope, ILoggerFactory loggerFactory)
         {
-            scope.ContainerBuilder.RegisterInstance(loggerFactory).As<ILoggerFactory>().SingleInstance();
+            // the logger factory belongs to the caller, it may not be disposed with the scope
+            scope.ContainerBuilder.RegisterInstance(loggerFactory).As<ILoggerFactory>().SingleInstance().ExternallyOwned();
             return scope;
         }
 

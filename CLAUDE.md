@@ -42,8 +42,9 @@ dotnet test uml4net.sln --no-restore --no-build --verbosity normal /p:CollectCov
 | **uml4net.Extensions** | Extension methods for code generation support |
 | **uml4net.xmi.Extensions.EnterpriseArchitect** | Enterprise Architect-specific XMI handling |
 | **uml4net.HandleBars** | Handlebars template helpers for code generation |
+| **uml4net.Comparison** | Compares two UML models on their content (comparers mostly auto-generated) |
 | **uml4net.CodeGenerator** | Code generation engine (uses Roslyn) |
-| **uml4net.Reporting** | Report generation (HTML, Excel, SVG) |
+| **uml4net.Reporting** | Report generation (HTML, Excel, SVG; Markdown and HTML for comparisons) |
 | **uml4net.Tools** | CLI application (uses System.CommandLine) |
 
 ### Auto-Generated Code
@@ -55,6 +56,7 @@ The `uml4net` core project is predominantly auto-generated from the UML 2.5.1 sp
 - `uml4net/AutoGenEnumeration/` — UML enumerations
 - `uml4net.xmi/AutoGenXmiReaders/` — XMI element reader classes
 - `uml4net.xmi/AutoGenXmiWriters/` — XMI element writer classes (regenerate via the `[Explicit]` test `XmiWriterGeneratorTestFixture.Regenerate_AutoGenXmiWriters_of_uml4net_xmi`)
+- `uml4net.Comparison/AutoGenComparers/` — property comparer classes (regenerate via the `[Explicit]` test `ElementComparerGeneratorTestFixture.Regenerate_AutoGenComparers_of_uml4net_Comparison`)
 
 Generated files contain the marker: `THIS IS AN AUTOMATICALLY GENERATED FILE. ANY MANUAL CHANGES WILL BE OVERWRITTEN!`
 
@@ -62,6 +64,7 @@ Generated files contain the marker: `THIS IS AN AUTOMATICALLY GENERATED FILE. AN
 
 - **Entry point (reading)**: `XmiReaderBuilder.Create().Build()` returns an `IXmiReader`
 - **Entry point (writing)**: `XmiWriterBuilder.Create().Build()` returns an `IXmiWriter`; `IXmiWriterSettings.ExternalReferenceResolution` selects href vs include handling of external references; `IXmiWriterSettings.UseCanonicalXmi` writes Canonical XMI (XMI 2.5.1 Annex B: element form, canonical order, B.6 ids derived from the model, two-pass write in `XmiWriter`), otherwise ids are written as read
+- **Entry point (comparing)**: `UmlComparerBuilder.Create().Build()` returns an `IUmlComparer`; `IUmlComparerSettings` selects what is compared; `WithMatchingStrategy<T>` adds an `IMatchingStrategy`, `WithElementMatcher<T>` replaces the matching
 - **IElement** is the root interface for all UML elements
 - **IContainerList\<T\>** manages owned element collections
 - **IXmiElementCache** provides element lookup by XMI ID

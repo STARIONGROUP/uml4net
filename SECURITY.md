@@ -6,7 +6,7 @@ Security fixes are made on the `development` branch and released as a new versio
 
 | Product | Supported |
 |---------|-----------|
-| The uml4net NuGet packages (`uml4net`, `uml4net.xmi`, `uml4net.Extensions`, `uml4net.HandleBars`, `uml4net.Reporting`, `uml4net.xmi.Extensions.EnterpriseArchitect` and the `uml4net.Tools` dotnet tool) and `uml4net.Tools.exe` | the newest release. The packages are released together; `uml4net` has its own version (5.x), the others share the version of the release |
+| The uml4net NuGet packages (`uml4net`, `uml4net.xmi`, `uml4net.Extensions`, `uml4net.HandleBars`, `uml4net.Comparison`, `uml4net.Reporting`, `uml4net.xmi.Extensions.EnterpriseArchitect` and the `uml4net.Tools` dotnet tool) and `uml4net.Tools.exe` | the newest release. The packages are released together; `uml4net` has its own version (5.x), the others share the version of the release |
 
 ## Reporting a vulnerability
 

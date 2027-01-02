@@ -1,0 +1,155 @@
+// -------------------------------------------------------------------------------------------------
+// <copyright file="ElementComparerFacade.cs" company="Starion Group S.A.">
+//
+//   SPDX-FileCopyrightText: 2019-2026 Starion Group S.A.
+//   SPDX-License-Identifier: Apache-2.0
+//
+// </copyright>
+// ------------------------------------------------------------------------------------------------
+
+// ------------------------------------------------------------------------------------------------
+// --------THIS IS AN AUTOMATICALLY GENERATED FILE. ANY MANUAL CHANGES WILL BE OVERWRITTEN!--------
+// ------------------------------------------------------------------------------------------------
+
+namespace uml4net.Comparison.Comparers
+{
+    using System;
+    using System.CodeDom.Compiler;
+    using System.Collections.Generic;
+
+    using uml4net;
+    using uml4net.Actions;
+    using uml4net.Activities;
+    using uml4net.Classification;
+    using uml4net.CommonBehavior;
+    using uml4net.CommonStructure;
+    using uml4net.Deployments;
+    using uml4net.InformationFlows;
+    using uml4net.Interactions;
+    using uml4net.Packages;
+    using uml4net.SimpleClassifiers;
+    using uml4net.StateMachines;
+    using uml4net.StructuredClassifiers;
+    using uml4net.UseCases;
+    using uml4net.Values;
+
+    /// <summary>
+    /// The purpose of the <see cref="ElementComparerFacade"/> is to compare two <see cref="IElement"/>s using the
+    /// appropriate <see cref="IElementComparer{TElement}"/> based on the name of the metaclass
+    /// </summary>
+    [GeneratedCode("uml4net", "latest")]
+    public class ElementComparerFacade : IElementComparerFacade
+    {
+        /// <summary>
+        /// A dictionary that contains delegates to compare two <see cref="IElement"/>s based on the name of the metaclass
+        /// </summary>
+        private readonly Dictionary<string, Action<IElement, IElement, IComparisonContext>> comparerCache;
+
+        /// <summary>
+        /// A dictionary that contains delegates to query the composite properties of an <see cref="IElement"/> based on
+        /// the name of the metaclass
+        /// </summary>
+        private readonly Dictionary<string, Func<IElement, IEnumerable<CompositeProperty>>> compositePropertiesCache;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ElementComparerFacade"/> class.
+        /// </summary>
+        public ElementComparerFacade()
+        {
+            this.comparerCache = new Dictionary<string, Action<IElement, IElement, IComparisonContext>>
+            {
+                {{ #each this as | class | }}
+                ["{{ class.Name }}"] = (oldElement, newElement, comparisonContext) =>
+                {
+                    var {{ String.LowerCaseFirstLetter class.Name }}Comparer = new {{ class.Name }}Comparer();
+                    {{ String.LowerCaseFirstLetter class.Name }}Comparer.Compare((I{{ class.Name }})oldElement, (I{{ class.Name }})newElement, comparisonContext);
+                },
+                {{/each}}
+            };
+
+            this.compositePropertiesCache = new Dictionary<string, Func<IElement, IEnumerable<CompositeProperty>>>
+            {
+                {{ #each this as | class | }}
+                ["{{ class.Name }}"] = element =>
+                {
+                    var {{ String.LowerCaseFirstLetter class.Name }}Comparer = new {{ class.Name }}Comparer();
+                    return {{ String.LowerCaseFirstLetter class.Name }}Comparer.QueryCompositeProperties((I{{ class.Name }})element);
+                },
+                {{/each}}
+            };
+        }
+
+        /// <summary>
+        /// Gets the names of the metaclasses that are supported
+        /// </summary>
+        public IReadOnlyCollection<string> Metaclasses => this.comparerCache.Keys;
+
+        /// <summary>
+        /// Compares the properties of two <see cref="IElement"/>s, other than the elements that they contain
+        /// </summary>
+        /// <param name="metaclass">
+        /// The name of the metaclass whose properties are compared, both elements are an instance of it
+        /// </param>
+        /// <param name="oldElement">
+        /// The <see cref="IElement"/> in the old model
+        /// </param>
+        /// <param name="newElement">
+        /// The <see cref="IElement"/> in the new model
+        /// </param>
+        /// <param name="comparisonContext">
+        /// The <see cref="IComparisonContext"/> that compares the values
+        /// </param>
+        /// <exception cref="InvalidOperationException">
+        /// thrown when the <paramref name="metaclass"/> is not supported and no <see cref="IElementComparer{TElement}"/>
+        /// was found
+        /// </exception>
+        public void Compare(string metaclass, IElement oldElement, IElement newElement, IComparisonContext comparisonContext)
+        {
+            if (metaclass == null)
+            {
+                throw new ArgumentNullException(nameof(metaclass));
+            }
+
+            if (!this.comparerCache.TryGetValue(metaclass, out var comparer))
+            {
+                throw new InvalidOperationException($"No comparer found for type {metaclass}");
+            }
+
+            comparer(oldElement, newElement, comparisonContext);
+        }
+
+        /// <summary>
+        /// Queries the composite properties of the <see cref="IElement"/>, which hold the elements that it contains
+        /// </summary>
+        /// <param name="element">
+        /// The subject <see cref="IElement"/>
+        /// </param>
+        /// <returns>
+        /// The <see cref="CompositeProperty"/> instances, ordered by name
+        /// </returns>
+        /// <exception cref="InvalidOperationException">
+        /// thrown when the concrete type of the <see cref="IElement"/> is not supported and no
+        /// <see cref="IElementComparer{TElement}"/> was found
+        /// </exception>
+        public IEnumerable<CompositeProperty> QueryCompositeProperties(IElement element)
+        {
+            if (element == null)
+            {
+                throw new ArgumentNullException(nameof(element));
+            }
+
+            var typeName = element.GetType().Name;
+
+            if (!this.compositePropertiesCache.TryGetValue(typeName, out var queryCompositeProperties))
+            {
+                throw new InvalidOperationException($"No comparer found for type {typeName}");
+            }
+
+            return queryCompositeProperties(element);
+        }
+    }
+}
+
+// ------------------------------------------------------------------------------------------------
+// --------THIS IS AN AUTOMATICALLY GENERATED FILE. ANY MANUAL CHANGES WILL BE OVERWRITTEN!--------
+// ------------------------------------------------------------------------------------------------

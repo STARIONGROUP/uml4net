@@ -23,8 +23,10 @@ namespace uml4net.Tools
     using Serilog.Core;
     using Serilog.Events;
 
+    using uml4net.Comparison.Comparers;
     using uml4net.Reporting.Drawing;
     using uml4net.Reporting.Generators;
+    using uml4net.Reporting.Loaders;
     using uml4net.Tools.Commands;
     using uml4net.Tools.Services;
 
@@ -98,6 +100,11 @@ namespace uml4net.Tools
                     services.AddSingleton<IModelInspector, ModelInspector>();
                     services.AddSingleton<IHtmlReportGenerator, HtmlReportGenerator>();
                     services.AddSingleton<IMarkdownReportGenerator, MarkdownReportGenerator>();
+                    services.AddSingleton<IModelLoader, ModelLoader>();
+                    services.AddSingleton<IIdenticalFilesChecker, IdenticalFilesChecker>();
+                    services.AddSingleton<IElementComparerFacade, ElementComparerFacade>();
+                    services.AddSingleton<IHtmlComparisonReportGenerator, HtmlComparisonReportGenerator>();
+                    services.AddSingleton<IMarkdownComparisonReportGenerator, MarkdownComparisonReportGenerator>();
                 });
 
             return host;
@@ -165,6 +172,24 @@ namespace uml4net.Tools
                 return handler.InvokeAsync(parseResult, cancellationToken);
             });
             root.Add(markdownReportCommand);
+
+            var compareCommand = new CompareCommand();
+            compareCommand.SetAction((parseResult, cancellationToken) =>
+            {
+                ApplyLogLevel(parseResult);
+
+                using var scope = host.Services.CreateScope();
+                var markdownGenerator = scope.ServiceProvider.GetService<IMarkdownComparisonReportGenerator>();
+                var htmlGenerator = scope.ServiceProvider.GetService<IHtmlComparisonReportGenerator>();
+                var modelLoader = scope.ServiceProvider.GetService<IModelLoader>();
+                var identicalFilesChecker = scope.ServiceProvider.GetService<IIdenticalFilesChecker>();
+                var elementComparerFacade = scope.ServiceProvider.GetService<IElementComparerFacade>();
+                var versionChecker = scope.ServiceProvider.GetService<IVersionChecker>();
+                var loggerFactory = scope.ServiceProvider.GetService<ILoggerFactory>();
+                var handler = new CompareCommand.Handler(markdownGenerator, htmlGenerator, modelLoader, identicalFilesChecker, elementComparerFacade, versionChecker, loggerFactory);
+                return handler.InvokeAsync(parseResult, cancellationToken);
+            });
+            root.Add(compareCommand);
 
             return root;
         }

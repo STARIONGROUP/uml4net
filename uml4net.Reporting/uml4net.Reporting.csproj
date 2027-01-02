@@ -18,6 +18,10 @@
         <Folder Include="Resources\" />
         <None Remove="Templates\uml-to-html-docs.hbs" />
         <EmbeddedResource Include="Templates\uml-to-html-docs.hbs" />
+        <None Remove="Templates\comparison-to-html.hbs" />
+        <EmbeddedResource Include="Templates\comparison-to-html.hbs" />
+        <None Remove="Templates\comparison-to-markdown.hbs" />
+        <EmbeddedResource Include="Templates\comparison-to-markdown.hbs" />
     </ItemGroup>
 
     <ItemGroup>
@@ -27,6 +31,7 @@
     </ItemGroup>
 
     <ItemGroup>
+      <ProjectReference Include="..\uml4net.Comparison\uml4net.Comparison.csproj" />
       <ProjectReference Include="..\uml4net.HandleBars\uml4net.HandleBars.csproj" />
       <ProjectReference Include="..\uml4net.xmi.Extensions.EnterpriseArchitect\uml4net.xmi.Extensions.EnterpriseArchitect.csproj" />
     </ItemGroup>
