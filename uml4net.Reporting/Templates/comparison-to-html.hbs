@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<!--
+    Comparison HTML Report is generated using the uml4net.Reporting library
+    The uml4net.Reporting library is copyright of Starion Group S.A.
+    Find it at: https://github.com/STARIONGROUP/uml4net
+    Find it at: https://www.nuget.org/packages/uml4net.Reporting
+-->
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="generator" content="uml4net" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Comparison of two UML models</title>
+
+    <!-- Starion Style -->
+    <style type="text/css">
+        body {
+            font-family: "Helvetica Neue", Helvetica, Arial, "Lucida Grande", sans-serif;
+            font-size: 14px;
+            color: #444;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2em;
+        }
+
+        h2 {
+            color: #05A6E5;
+            margin-top: 2em;
+        }
+
+        h3 {
+            border-bottom: 1px solid #69c;
+            padding-bottom: .3em;
+            overflow-wrap: anywhere;
+        }
+
+        h4 {
+            margin-bottom: .5em;
+            overflow-wrap: anywhere;
+        }
+
+        table {
+            border-collapse: collapse;
+            border: 1px solid #69c;
+            width: 100%;
+            margin-bottom: 1em;
+        }
+
+        table.summary {
+            width: auto;
+        }
+
+        th {
+            text-align: left;
+            color: #05A6E5;
+            padding: 8px 10px;
+        }
+
+        td {
+            border-top: 1px solid #69c;
+            padding: 8px 10px;
+            vertical-align: top;
+            overflow-wrap: anywhere;
+        }
+
+        tbody {
+            background: #e8edff;
+        }
+
+        th.kind {
+            width: 90px;
+        }
+
+        th.property {
+            width: 200px;
+        }
+
+        td.value {
+            white-space: pre-wrap;
+        }
+
+        td.number, th.number {
+            text-align: right;
+        }
+
+        .metaclass {
+            color: #669;
+            font-weight: normal;
+        }
+
+        .likely {
+            background: #fff3cd;
+            color: #664d03;
+            border-radius: 3px;
+            padding: 1px 6px;
+            font-size: 12px;
+            font-weight: normal;
+        }
+
+        .change {
+            font-weight: bold;
+        }
+
+        .Added {
+            color: #1a7f37;
+        }
+
+        .Removed {
+            color: #b42318;
+        }
+    </style>
+</head>
+<body>
+    <h1>Comparison of two UML models</h1>
+
+    <table class="summary">
+        <tbody>
+            <tr><th>Old</th><td>{{ OldModelName }}</td></tr>
+            <tr><th>New</th><td>{{ NewModelName }}</td></tr>
+        </tbody>
+    </table>
+
+    {{#if IdenticalFilesHash}}
+    <p><strong>Nothing changed.</strong> Both files are identical, so the models were not read and not compared. Their SHA-256 hash is <code>{{ IdenticalFilesHash }}</code>.</p>
+    {{else}}
+    <table class="summary">
+        <thead>
+            <tr><th>Option</th><th>Value</th></tr>
+        </thead>
+        <tbody>
+            {{#each Options as | option |}}
+            <tr><td>{{ option.Name }}</td><td>{{ option.Value }}</td></tr>
+            {{/each}}
+        </tbody>
+    </table>
+
+    {{#if HasChanges}}
+    <table class="summary">
+        <thead>
+            <tr><th>Changes</th><th class="number">Model</th><th class="number">Documentation</th></tr>
+        </thead>
+        <tbody>
+            {{#each Counts as | count |}}
+            <tr><td>{{ count.Kind }}</td><td class="number">{{ count.Model }}</td><td class="number">{{ count.Documentation }}</td></tr>
+            {{/each}}
+            <tr><td><strong>{{ Total.Kind }}</strong></td><td class="number"><strong>{{ Total.Model }}</strong></td><td class="number"><strong>{{ Total.Documentation }}</strong></td></tr>
+        </tbody>
+    </table>
+    {{#if HasLikelyMatches}}
+    <p>Elements marked <span class="likely">likely match</span> were matched on their similarity: that the old and the new element are the same is a guess.</p>
+    {{/if}}
+    {{else}}
+    {{#if UndeterminedReferences}}
+    <p><strong>No changes were found, but some references could not be compared.</strong> These are <a href="#undetermined">listed below</a>. The models were compared on their content.</p>
+    {{else}}
+    <p><strong>Nothing changed.</strong> The models were compared on their content.</p>
+    {{/if}}
+    {{/if}}
+
+    {{#if Packages}}
+    <section id="changes">
+        <h2>Changes</h2>
+        {{#each Packages as | package |}}
+        <section>
+            <h3>{{ package.Name }}</h3>
+            {{#each package.Elements as | element |}}
+            <h4><span class="metaclass">{{ element.Metaclass }}</span> {{ element.Name }}{{#if element.IsLikelyMatch}} <span class="likely">likely match</span>{{/if}}</h4>
+            <table>
+                <thead>
+                    <tr><th class="kind">Change</th><th class="property">Property</th><th>Old</th><th>New</th></tr>
+                </thead>
+                <tbody>
+                    {{#each element.Changes as | change |}}
+                    <tr><td><span class="change {{ change.Kind }}">{{ change.Kind }}</span></td><td>{{ change.PropertyName }}</td><td class="value">{{ change.OldValue }}</td><td class="value">{{ change.NewValue }}</td></tr>
+                    {{/each}}
+                </tbody>
+            </table>
+            {{/each}}
+        </section>
+        {{/each}}
+    </section>
+    {{/if}}
+
+    {{#if DocumentationPackages}}
+    <section id="documentation">
+        <h2>Changes in documentation</h2>
+        {{#each DocumentationPackages as | package |}}
+        <section>
+            <h3>{{ package.Name }}</h3>
+            {{#each package.Elements as | element |}}
+            <h4><span class="metaclass">{{ element.Metaclass }}</span> {{ element.Name }}{{#if element.IsLikelyMatch}} <span class="likely">likely match</span>{{/if}}</h4>
+            <table>
+                <thead>
+                    <tr><th class="kind">Change</th><th class="property">Property</th><th>Old</th><th>New</th></tr>
+                </thead>
+                <tbody>
+                    {{#each element.Changes as | change |}}
+                    <tr><td><span class="change {{ change.Kind }}">{{ change.Kind }}</span></td><td>{{ change.PropertyName }}</td><td class="value">{{ change.OldValue }}</td><td class="value">{{ change.NewValue }}</td></tr>
+                    {{/each}}
+                </tbody>
+            </table>
+            {{/each}}
+        </section>
+        {{/each}}
+    </section>
+    {{/if}}
+
+    {{#if UndeterminedReferences}}
+    <section id="undetermined">
+        <h2>References that could not be compared</h2>
+        <p>These references could not be resolved in at least one of the models. Whether they refer to the same element is not known, they are not counted as changes.</p>
+        <table>
+            <thead>
+                <tr><th>Element</th><th class="property">Property</th><th>Old</th><th>New</th></tr>
+            </thead>
+            <tbody>
+                {{#each UndeterminedReferences as | reference |}}
+                <tr><td>{{ reference.ElementName }}</td><td>{{ reference.PropertyName }}</td><td class="value">{{ reference.OldValue }}</td><td class="value">{{ reference.NewValue }}</td></tr>
+                {{/each}}
+            </tbody>
+        </table>
+    </section>
+    {{/if}}
+
+    {{#if StereotypesComparedAsText}}
+    <section id="stereotypes">
+        <h2>Stereotypes compared as text</h2>
+        <p>The profile of these stereotypes was not loaded, their tagged values were compared as text.</p>
+        <ul>
+            {{#each StereotypesComparedAsText as | stereotype |}}
+            <li>{{ stereotype }}</li>
+            {{/each}}
+        </ul>
+    </section>
+    {{/if}}
+    {{/if}}
+</body>
+</html>

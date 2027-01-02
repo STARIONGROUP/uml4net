@@ -129,10 +129,10 @@ Global
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
 	EndGlobalSection
-	GlobalSection(ExtensibilityGlobals) = postSolution
-		SolutionGuid = {02E1AAD3-589F-4086-81C5-2CF7981F28E9}
-	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 		{C18FD73B-C19E-498C-AD5D-55AFD4CFC36A} = {4B43DD11-63AD-4703-BBA0-C279CFCC465F}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {02E1AAD3-589F-4086-81C5-2CF7981F28E9}
 	EndGlobalSection
 EndGlobal

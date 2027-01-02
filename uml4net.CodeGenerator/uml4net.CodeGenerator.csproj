@@ -48,6 +48,12 @@
       <None Update="Templates\XmiElementWriterFacade-template.hbs">
         <CopyToOutputDirectory>Always</CopyToOutputDirectory>
       </None>
+      <None Update="Templates\element-comparer-template.hbs">
+        <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      </None>
+      <None Update="Templates\ElementComparerFacade-template.hbs">
+        <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      </None>
       <None Update="Templates\extension-core-poco-class-template.hbs">
         <CopyToOutputDirectory>Always</CopyToOutputDirectory>
       </None>

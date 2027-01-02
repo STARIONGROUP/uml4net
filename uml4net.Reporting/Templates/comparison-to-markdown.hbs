@@ -1,0 +1,93 @@
+# Comparison of two UML models
+
+| | Model |
+| --- | --- |
+| Old | {{Markdown.WriteText OldModelName}} |
+| New | {{Markdown.WriteText NewModelName}} |
+
+{{#if IdenticalFilesHash}}
+**Nothing changed.** Both files are identical, so the models were not read and not compared. Their SHA-256 hash is `{{ IdenticalFilesHash }}`.
+{{else}}
+| Option | Value |
+| --- | --- |
+{{#each Options as | option |}}
+| {{ option.Name }} | {{Markdown.WriteText option.Value}} |
+{{/each}}
+
+{{#if HasChanges}}
+| Changes | Model | Documentation |
+| --- | ---: | ---: |
+{{#each Counts as | count |}}
+| {{ count.Kind }} | {{ count.Model }} | {{ count.Documentation }} |
+{{/each}}
+| **{{ Total.Kind }}** | **{{ Total.Model }}** | **{{ Total.Documentation }}** |
+{{#if HasLikelyMatches}}
+
+Elements marked *likely match* were matched on their similarity: that the old and the new element are the same is a guess.
+{{/if}}
+{{else}}
+{{#if UndeterminedReferences}}
+**No changes were found, but some references could not be compared.** These are listed below. The models were compared on their content.
+{{else}}
+**Nothing changed.** The models were compared on their content.
+{{/if}}
+{{/if}}
+{{#if Packages}}
+
+## Changes
+{{#each Packages as | package |}}
+
+### {{Markdown.WriteText package.Name}}
+{{#each package.Elements as | element |}}
+
+#### {{ element.Metaclass }} {{Markdown.WriteText element.Name}}{{#if element.IsLikelyMatch}} (*likely match*){{/if}}
+
+| Change | Property | Old | New |
+| --- | --- | --- | --- |
+{{#each element.Changes as | change |}}
+| {{ change.Kind }} | {{Markdown.WriteText change.PropertyName}} | {{Markdown.WriteText change.OldValue}} | {{Markdown.WriteText change.NewValue}} |
+{{/each}}
+{{/each}}
+{{/each}}
+{{/if}}
+{{#if DocumentationPackages}}
+
+## Changes in documentation
+{{#each DocumentationPackages as | package |}}
+
+### {{Markdown.WriteText package.Name}}
+{{#each package.Elements as | element |}}
+
+#### {{ element.Metaclass }} {{Markdown.WriteText element.Name}}{{#if element.IsLikelyMatch}} (*likely match*){{/if}}
+
+| Change | Property | Old | New |
+| --- | --- | --- | --- |
+{{#each element.Changes as | change |}}
+| {{ change.Kind }} | {{Markdown.WriteText change.PropertyName}} | {{Markdown.WriteText change.OldValue}} | {{Markdown.WriteText change.NewValue}} |
+{{/each}}
+{{/each}}
+{{/each}}
+{{/if}}
+{{#if UndeterminedReferences}}
+
+## References that could not be compared
+
+These references could not be resolved in at least one of the models. Whether they refer to the same element is not known, they are not counted as changes.
+
+| Element | Property | Old | New |
+| --- | --- | --- | --- |
+{{#each UndeterminedReferences as | reference |}}
+| {{Markdown.WriteText reference.ElementName}} | {{Markdown.WriteText reference.PropertyName}} | {{Markdown.WriteText reference.OldValue}} | {{Markdown.WriteText reference.NewValue}} |
+{{/each}}
+{{/if}}
+{{#if StereotypesComparedAsText}}
+
+## Stereotypes compared as text
+
+The profile of these stereotypes was not loaded, their tagged values were compared as text.
+
+{{#each StereotypesComparedAsText as | stereotype |}}
+- {{Markdown.WriteText stereotype}}
+{{/each}}
+{{/if}}
+{{/if}}

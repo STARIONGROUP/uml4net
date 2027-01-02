@@ -34,8 +34,8 @@ uml4net reads and writes UML 2.5.1 models in XMI 2.5.1 and exposes them as an in
 - `uml4net`: UML metamodel interfaces and classes. Most of it is generated. `IElement` is the root interface for all UML elements, and `IContainerList<T>` manages owned element collections. Namespaces mirror UML 2.5.1 packages (`uml4net.CommonStructure`, `uml4net.Classification`, `uml4net.StructuredClassifiers`, `uml4net.Packages`, `uml4net.StateMachines`, ...).
 - `uml4net.xmi`: XMI reader and writer. Entry points are `XmiReaderBuilder.Create().Build()` returning `IXmiReader`, and `XmiWriterBuilder.Create().Build()` returning `IXmiWriter`. Both configure Autofac containers.
 - `uml4net.xmi.Extensions.EnterpriseArchitect`: Enterprise Architect-specific reader extension.
-- `uml4net.Extensions`, `uml4net.HandleBars`, `uml4net.CodeGenerator` (Roslyn): code generation support, Handlebars helpers, and the generation engine.
-- `uml4net.Reporting`: HTML, Excel and SVG reports.
+- `uml4net.Extensions`, `uml4net.HandleBars`, `uml4net.CodeGenerator` (Roslyn): code generation support, Handlebars helpers, and the generation engine. `uml4net.Extensions` also compares two UML models on their content (`uml4net.Extensions.Comparison`).
+- `uml4net.Reporting`: HTML, Excel and SVG reports, and Markdown and HTML reports of the changes between two models.
 - `uml4net.Tools`: System.CommandLine CLI.
 
 Reading is strict by default: invalid XMI throws with element, property and line position. Otherwise problems are logged and reading continues. Stereotype applications are resolved against their profile, and uncaptured content (for example UML Diagram Interchange) is kept so documents survive read-write cycles. `IXmiWriterSettings.ExternalReferenceResolution` chooses href or include for external references. `IXmiWriterSettings.UseCanonicalXmi` switches to Canonical XMI (Annex B), which uses a two-pass write in `XmiWriter`. `IXmiElementCache` provides lookup by XMI ID.

@@ -138,6 +138,49 @@ Stereotype applications are resolved against their profile and written from that
 application created or changed in code is written. A tagged value that cannot be typed is written as it was read
 (#465).
 
+## Comparing models (`uml4net.Extensions.Comparison`)
+
+### `xmi:id` is overruled for elements without a name
+
+Elements are matched on `xmi:id` first. Some tools give unnamed elements, such as comments, generalizations and
+constraints, an `xmi:id` that is based on their position, so that it moves to another element when one is inserted. For
+unnamed elements the content therefore wins when the same owner has a better counterpart: one with the same general
+classifier, comment text or constraint text. For named elements the `xmi:id` always wins (#554).
+
+### Root packages are paired on their own rules
+
+Everything below a root is matched through its owner, so an unmatched root would turn the whole model into removed and
+added elements. A root `Package` can match a root `Model`, in which case the metaclass is one change, and the one root
+that is left on each side is paired even when the names differ, provided that it is the first of its model: the others are
+of documents that the model refers to, and a library that replaces another one is not a renamed one. Qualified names are compared from below the root. Root
+elements that are not a package, which XMI allows, are matched like the elements of an owner (#554).
+
+### A reference that cannot be resolved is not a change
+
+Two unresolved references with the same `href` are equal, and a reference on one side with none on the other is a change.
+In all other cases it is not known whether both refer to the same element: these are listed apart as references that
+could not be compared, and are not counted as changes. The same goes for an element that the other model may hold in a
+document that was not found: one that was read from another document than its owner, or that has the `xmi:id` that the
+reference ends with. Other elements next to such a reference are reported as added or removed (#554).
+
+### A tagged value can refer to a stereotype application
+
+Profiles such as those of MagicDraw have tagged values that hold the `xmi:id` of another stereotype application. That
+application is the same one when it extends the same element and is paired with it there, so that other ids are not a
+change (#554).
+
+### `importedMember` and `inheritedMember` are not compared
+
+When derived properties are compared, `Namespace::importedMember` and `Classifier::inheritedMember` are left out. They
+repeat the members of imported packages and general classifiers, whose own changes are reported, and they are not
+computable for packages that import each other or for a cyclic generalization (#554).
+
+### One end of an association of the metamodel is compared
+
+A link such as `Association::memberEnd` with `Property::association` is in the model twice. It is compared as the value
+of the end that says most, so that a change is reported once. The other end is compared only for what the first can not
+tell: a reference to an element outside the compared model, or one that cannot be resolved (#554).
+
 ## Conformance
 
 ### XML Schema validity is not a requirement

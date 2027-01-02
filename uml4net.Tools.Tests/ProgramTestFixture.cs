@@ -46,5 +46,22 @@ namespace uml4net.Tools.Tests
 
             Assert.That(exitCode, Is.EqualTo(0));
         }
+
+        [Test]
+        public async Task Verify_that_console_app_can_compare_models()
+        {
+            var args = new[]
+            {
+                "compare",
+                "--no-logo",
+                "--log-level", "Warning",
+                "--old-model", this.inputModel,
+                "--new-model", this.inputModel
+            };
+
+            var exitCode = await Program.Main(args);
+
+            Assert.That(exitCode, Is.EqualTo(0));
+        }
     }
 }

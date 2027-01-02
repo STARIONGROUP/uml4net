@@ -12,6 +12,8 @@ The core library that contains all the class definitions as they appear in the U
 
 The **uml4net.Extensions** library provides extensions methods to the uml4net library to support code generation. This library is part of the uml4net ecosystem.
 
+It also compares two UML models on their content and reports what was added, removed, renamed, moved, changed and reordered. Elements are matched on `xmi:id`, on qualified name and on their role in their owner, so that two models are equal when they differ only in their identifiers, the order of elements, the exporting tool or the way in which they are serialized. See [Comparing two UML models](#comparing-two-uml-models).
+
 ## uml4net.xmi
 
 The **uml4net.xmi** library provides an XMI reader implementation to read UML XMI model files and an XMI writer implementation to write UML models to XMI:
@@ -31,11 +33,11 @@ The **uml4net.HandleBars** library provides [HandleBars](https://github.com/Hand
 
 ## uml4net.Reporting
 
-The **uml4net.Reporting** library contains reporting generators. This library is part of the uml4net ecosystem.
+The **uml4net.Reporting** library contains reporting generators. It can also generate a Markdown or HTML report of the changes between two UML models. This library is part of the uml4net ecosystem.
 
 ## uml4net.Tools
 
-The **uml4net.Tools** commandline application is used to generate reports on the content of the UML model. Find the documentation [here](https://github.com/STARIONGROUP/uml4net/wiki/uml4net.Tools).
+The **uml4net.Tools** commandline application is used to generate reports on the content of the UML model, and on the changes between two UML models. Find the documentation [here](https://github.com/STARIONGROUP/uml4net/wiki/uml4net.Tools).
 
 It is available as a dotnet tool on NuGet and as a self-contained Windows executable (`uml4net.Tools.exe`) attached to each [GitHub release](https://github.com/STARIONGROUP/uml4net/releases). The executable comes with a signed build provenance attestation, see [Build Provenance](#build-provenance-artifact-attestation).
 
@@ -94,6 +96,29 @@ writer.Write(xmiReaderResult.DocumentRootElements, "path-to-the-written-model", 
 ```
 
 The `IXmiWriter` can be configured with an `IXmiWriterSettings`, for example to write Canonical XMI; read more about writing an XMI document [here](https://github.com/STARIONGROUP/uml4net/wiki/uml4net.xmi.project)
+
+# Comparing two UML models
+
+Two UML models are compared on their content using an `IUmlComparer`, which is created using the `UmlComparerBuilder`:
+
+```
+using var comparer = UmlComparerBuilder.Create()
+    .UsingSettings(x => x.IncludeDocumentation = false)
+    .Build();
+
+var result = comparer.Compare(oldResult.RootElements.OfType<IElement>(), newResult.RootElements.OfType<IElement>());
+
+foreach (var change in result.Changes)
+{
+    Console.WriteLine($"{change.Kind} {change.Element.XmiId} {change.PropertyName}");
+}
+```
+
+Each change holds the uml4net objects of the old and the new model. References that cannot be resolved, and can therefore not be compared, are listed apart. The `compare` command of **uml4net.Tools** reads two model files and writes the changes to a Markdown or HTML report:
+
+```
+uml4nettools compare --old-model old.xmi --new-model new.xmi --output-report changes.html
+```
 
 # Design Decisions
 
