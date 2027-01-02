@@ -20,7 +20,7 @@ namespace uml4net.HandleBars
     using uml4net.StructuredClassifiers;
 
     /// <summary>
-    /// A handlebars helper that supports the generation of the element comparers of the uml4net.Comparison library
+    /// A handlebars helper that supports the generation of the element comparers of the uml4net.Extensions library
     /// </summary>
     public static class ElementComparerHelper
     {

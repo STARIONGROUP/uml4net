@@ -21,9 +21,9 @@ namespace uml4net.Tools.Commands
     using Spectre.Console;
 
     using uml4net.CommonStructure;
-    using uml4net.Comparison;
-    using uml4net.Comparison.Comparers;
-    using uml4net.Comparison.Settings;
+    using uml4net.Extensions.Comparison;
+    using uml4net.Extensions.Comparison.Comparers;
+    using uml4net.Extensions.Comparison.Settings;
     using uml4net.Reporting.Generators;
     using uml4net.Reporting.Loaders;
     using uml4net.Tools.Services;

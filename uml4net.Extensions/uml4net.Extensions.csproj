@@ -7,10 +7,10 @@
         <PackageId>uml4net.Extensions</PackageId>
         <AssemblyTitle>uml4net.Extensions</AssemblyTitle>
         <Title>uml4net.Extensions</Title>
-        <Description>Extension methods for the .NET implementation of the OMG UML v2.5.1 specification.</Description>
-        <PackageTags>UML modeltopia</PackageTags>
+        <Description>Extension methods for, and comparison of, models of the .NET implementation of the OMG UML v2.5.1 specification.</Description>
+        <PackageTags>UML comparison diff modeltopia</PackageTags>
         <PackageReleaseNotes>
-            [Bump] Version to 9.4.1, released together with the other uml4net packages; no changes
+            [Add] comparison of two UML models on their content; fixes #554
         </PackageReleaseNotes>
     </PropertyGroup>
 
@@ -19,6 +19,7 @@
     </ItemGroup>
 
     <ItemGroup>
+        <PackageReference Include="Autofac" />
         <PackageReference Include="HtmlAgilityPack" />
     </ItemGroup>
 </Project>

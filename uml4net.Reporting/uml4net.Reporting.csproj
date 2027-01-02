@@ -31,7 +31,6 @@
     </ItemGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\uml4net.Comparison\uml4net.Comparison.csproj" />
       <ProjectReference Include="..\uml4net.HandleBars\uml4net.HandleBars.csproj" />
       <ProjectReference Include="..\uml4net.xmi.Extensions.EnterpriseArchitect\uml4net.xmi.Extensions.EnterpriseArchitect.csproj" />
     </ItemGroup>

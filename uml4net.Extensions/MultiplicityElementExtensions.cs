@@ -102,6 +102,23 @@ namespace uml4net.Extensions
 
             return multiplicityElement.QueryUpperValue() > 1;
         }
+
+        /// <summary>
+        /// Queries the effective upper bound, for which the <c>-1</c> that some tools write for an unlimited upper bound is
+        /// the same as <c>*</c>
+        /// </summary>
+        /// <param name="multiplicityElement">
+        /// The subject <see cref="IMultiplicityElement"/>
+        /// </param>
+        /// <returns>
+        /// The number, or <c>*</c> when the upper bound is unlimited
+        /// </returns>
+        internal static string QueryEffectiveUpper(this IMultiplicityElement multiplicityElement)
+        {
+            var upperValue = multiplicityElement.QueryUpperValue();
+
+            return upperValue == int.MaxValue ? "*" : upperValue.ToString(CultureInfo.InvariantCulture);
+        }
         
         /// <summary>
         /// Queries whether the <see cref="IMultiplicityElement"/> is nullable

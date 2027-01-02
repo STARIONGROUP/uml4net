@@ -23,7 +23,7 @@ namespace uml4net.Tools
     using Serilog.Core;
     using Serilog.Events;
 
-    using uml4net.Comparison.Comparers;
+    using uml4net.Extensions.Comparison.Comparers;
     using uml4net.Reporting.Drawing;
     using uml4net.Reporting.Generators;
     using uml4net.Reporting.Loaders;

@@ -20,8 +20,8 @@ namespace uml4net.Reporting.Tests.Generators
 
     using NUnit.Framework;
 
-    using uml4net.Comparison;
-    using uml4net.Comparison.Settings;
+    using uml4net.Extensions.Comparison;
+    using uml4net.Extensions.Comparison.Settings;
     using uml4net.Packages;
     using uml4net.Profiling;
     using uml4net.Reporting.Generators;

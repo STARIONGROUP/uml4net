@@ -16,8 +16,8 @@ namespace uml4net.Reporting.Generators
     using Microsoft.Extensions.Logging;
     using Microsoft.Extensions.Logging.Abstractions;
 
-    using uml4net.Comparison;
-    using uml4net.Comparison.Settings;
+    using uml4net.Extensions.Comparison;
+    using uml4net.Extensions.Comparison.Settings;
     using uml4net.Reporting.Payload;
 
     /// <summary>

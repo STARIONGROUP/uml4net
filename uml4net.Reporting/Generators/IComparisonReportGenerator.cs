@@ -12,8 +12,8 @@ namespace uml4net.Reporting.Generators
     using System;
     using System.IO;
 
-    using uml4net.Comparison;
-    using uml4net.Comparison.Settings;
+    using uml4net.Extensions.Comparison;
+    using uml4net.Extensions.Comparison.Settings;
 
     /// <summary>
     /// The purpose of the <see cref="IComparisonReportGenerator"/> is to generate a report of the changes between two

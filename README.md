@@ -12,6 +12,8 @@ The core library that contains all the class definitions as they appear in the U
 
 The **uml4net.Extensions** library provides extensions methods to the uml4net library to support code generation. This library is part of the uml4net ecosystem.
 
+It also compares two UML models on their content and reports what was added, removed, renamed, moved, changed and reordered. Elements are matched on `xmi:id`, on qualified name and on their role in their owner, so that two models are equal when they differ only in their identifiers, the order of elements, the exporting tool or the way in which they are serialized. See [Comparing two UML models](#comparing-two-uml-models).
+
 ## uml4net.xmi
 
 The **uml4net.xmi** library provides an XMI reader implementation to read UML XMI model files and an XMI writer implementation to write UML models to XMI:
@@ -28,10 +30,6 @@ The **uml4net.xmi.Extensions.EnterpriseArchitect** library is a specific XMI Rea
 ## uml4net.HandleBars
 
 The **uml4net.HandleBars** library provides [HandleBars](https://github.com/Handlebars-Net/Handlebars.Net) helpers to support code generation. This library is part of the uml4net ecosystem.
-
-## uml4net.Comparison
-
-The **uml4net.Comparison** library compares two UML models on their content and reports what was added, removed, renamed, moved, changed and reordered. Elements are matched on `xmi:id`, on qualified name and on their role in their owner, so that two models are equal when they differ only in their identifiers, the order of elements, the exporting tool or the way in which they are serialized. See [Comparing two UML models](#comparing-two-uml-models).
 
 ## uml4net.Reporting
 
@@ -64,7 +62,6 @@ The packages are available on Nuget at:
   - [uml4net.Extensions](https://www.nuget.org/packages/uml4net.Extensions): ![NuGet Version](https://img.shields.io/nuget/v/uml4net.Extensions)
   - [uml4net.xmi](https://www.nuget.org/packages/uml4net.xmi): ![NuGet Version](https://img.shields.io/nuget/v/uml4net.xmi)
   - [uml4net.HandleBars](https://www.nuget.org/packages/uml4net.HandleBars): ![NuGet Version](https://img.shields.io/nuget/v/uml4net.HandleBars)
-  - [uml4net.Comparison](https://www.nuget.org/packages/uml4net.Comparison): ![NuGet Version](https://img.shields.io/nuget/v/uml4net.Comparison)
   - [uml4net.Reporting](https://www.nuget.org/packages/uml4net.Reporting): ![NuGet Version](https://img.shields.io/nuget/v/uml4net.Reporting)
   - [uml4net.Tools](https://www.nuget.org/packages/uml4net.Tools): ![NuGet Version](https://img.shields.io/nuget/v/uml4net.Tools)
   - [uml4net.xmi.Extensions.EnterpriseArchitect](https://www.nuget.org/packages/uml4net.xmi.Extensions.EnterpriseArchitect): ![NuGet Version](https://img.shields.io/nuget/v/uml4net.xmi.Extensions.EnterpriseArchitect)

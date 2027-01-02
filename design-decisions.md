@@ -138,7 +138,7 @@ Stereotype applications are resolved against their profile and written from that
 application created or changed in code is written. A tagged value that cannot be typed is written as it was read
 (#465).
 
-## Comparing models (`uml4net.Comparison`)
+## Comparing models (`uml4net.Extensions.Comparison`)
 
 ### `xmi:id` is overruled for elements without a name
 

@@ -17,8 +17,8 @@ namespace uml4net.Reporting.Payload
 
     using uml4net.Classification;
     using uml4net.CommonStructure;
-    using uml4net.Comparison;
-    using uml4net.Comparison.Settings;
+    using uml4net.Extensions.Comparison;
+    using uml4net.Extensions.Comparison.Settings;
     using uml4net.Packages;
     using uml4net.Profiling;
 

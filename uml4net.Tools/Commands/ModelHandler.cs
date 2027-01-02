@@ -22,7 +22,7 @@ namespace uml4net.Tools.Commands
 
     using Spectre.Console;
 
-    using uml4net.Comparison.Settings;
+    using uml4net.Extensions.Comparison.Settings;
     using uml4net.Tools.Resources;
     using uml4net.Tools.Services;
 

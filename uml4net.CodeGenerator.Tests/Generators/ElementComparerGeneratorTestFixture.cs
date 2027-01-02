@@ -68,7 +68,7 @@ namespace uml4net.CodeGenerator.Tests.Generators
 
             var directoryInfo = new DirectoryInfo(TestContext.CurrentContext.TestDirectory);
 
-            this.elementComparerDirectoryInfo = directoryInfo.CreateSubdirectory("_uml4net.Comparison.AutoGenComparers");
+            this.elementComparerDirectoryInfo = directoryInfo.CreateSubdirectory("_uml4net.Extensions.Comparison.AutoGenComparers");
 
             this.elementComparerGenerator = new ElementComparerGenerator();
         }
@@ -117,13 +117,13 @@ namespace uml4net.CodeGenerator.Tests.Generators
         }
 
         [Test]
-        public async Task Verify_that_the_comparers_of_uml4net_Comparison_are_up_to_date()
+        public async Task Verify_that_the_comparers_of_uml4net_Extensions_are_up_to_date()
         {
             var solutionDirectory = new DirectoryInfo(TestContext.CurrentContext.TestDirectory)
                 .Parent.Parent.Parent.Parent;
 
-            var autoGenComparersPath = Path.Combine(solutionDirectory.FullName, "uml4net.Comparison", "AutoGenComparers");
-            var generatedDirectoryInfo = new DirectoryInfo(TestContext.CurrentContext.TestDirectory).CreateSubdirectory("_uml4net.Comparison.AutoGenComparers.UpToDate");
+            var autoGenComparersPath = Path.Combine(solutionDirectory.FullName, "uml4net.Extensions", "Comparison", "AutoGenComparers");
+            var generatedDirectoryInfo = new DirectoryInfo(TestContext.CurrentContext.TestDirectory).CreateSubdirectory("_uml4net.Extensions.Comparison.AutoGenComparers.UpToDate");
 
             await this.elementComparerGenerator.GenerateAsync(this.xmiReaderResult, "_0", "UML", generatedDirectoryInfo);
             await this.elementComparerGenerator.GenerateElementComparerFacadeAsync(this.xmiReaderResult, "_0", "UML", generatedDirectoryInfo);
@@ -146,13 +146,13 @@ namespace uml4net.CodeGenerator.Tests.Generators
         }
 
         [Test]
-        [Explicit("Regenerates the AutoGenComparers of the uml4net.Comparison project - the production code")]
-        public async Task Regenerate_AutoGenComparers_of_uml4net_Comparison()
+        [Explicit("Regenerates the AutoGenComparers of the uml4net.Extensions project - the production code")]
+        public async Task Regenerate_AutoGenComparers_of_uml4net_Extensions()
         {
             var solutionDirectory = new DirectoryInfo(TestContext.CurrentContext.TestDirectory)
                 .Parent.Parent.Parent.Parent;
 
-            var autoGenComparersDirectory = new DirectoryInfo(Path.Combine(solutionDirectory.FullName, "uml4net.Comparison", "AutoGenComparers"));
+            var autoGenComparersDirectory = new DirectoryInfo(Path.Combine(solutionDirectory.FullName, "uml4net.Extensions", "Comparison", "AutoGenComparers"));
 
             Assert.That(autoGenComparersDirectory.Exists, Is.True, $"the {autoGenComparersDirectory.FullName} directory does not exist");
 
